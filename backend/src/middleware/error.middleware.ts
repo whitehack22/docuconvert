@@ -5,6 +5,7 @@ import {
 import multer from "multer";
 import { AppError } from "../utils/app-error.js";
 import { env } from "../config/env.js";
+import { ZodError } from "zod";
 
 export const errorMiddleware: ErrorRequestHandler = (
   error,
@@ -15,16 +16,25 @@ export const errorMiddleware: ErrorRequestHandler = (
   let statusCode = 500;
   let message = "An unexpected error occurred.";
 
-  if (error instanceof AppError) {
+    if (error instanceof AppError) {
     statusCode = error.statusCode;
     message = error.message;
+  } else if (error instanceof ZodError) {
+    statusCode = 400;
+
+    message = error.issues
+      .map((issue) => issue.message)
+      .join(", ");
   } else if (error instanceof multer.MulterError) {
     statusCode = 400;
 
     if (error.code === "LIMIT_FILE_SIZE") {
-      message = "The uploaded file exceeds the allowed size.";
+      statusCode = 413;
+      message = "The uploaded file exceeds the 10 MB limit.";
     } else if (error.code === "LIMIT_FILE_COUNT") {
-      message = "Too many files uploaded.";
+      message = "You can upload a maximum of 20 images.";
+    } else if (error.code === "LIMIT_UNEXPECTED_FILE") {
+      message = "Unexpected upload field. Use the images field.";
     } else {
       message = "There was a problem uploading your files.";
     }

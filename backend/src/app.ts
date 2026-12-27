@@ -4,7 +4,7 @@ import helmet from "helmet";
 
 import { env } from "./config/env.js";
 import healthRoutes from "./modules/health/health.routes.js";
-
+import converterRoutes from "./modules/converter/converter.routes.js";
 import { notFoundMiddleware } from "./middleware/not-found.middleware.js";
 import { errorMiddleware } from "./middleware/error.middleware.js";
 
@@ -29,6 +29,7 @@ app.use(express.urlencoded({ extended: true }));
 
 // Application routes
 app.use("/api/health", healthRoutes);
+app.use("/api/converter", converterRoutes);
 
 // Handle unknown routes
 app.use(notFoundMiddleware);
