@@ -28,15 +28,15 @@ export const errorMiddleware: ErrorRequestHandler = (
   } else if (error instanceof multer.MulterError) {
     statusCode = 400;
 
-    if (error.code === "LIMIT_FILE_SIZE") {
+      if (error.code === "LIMIT_FILE_SIZE") {
       statusCode = 413;
-      message = "The uploaded file exceeds the 10 MB limit.";
+      message = "The uploaded file exceeds the allowed size limit.";
     } else if (error.code === "LIMIT_FILE_COUNT") {
-      message = "You can upload a maximum of 20 images.";
+      message = "Too many files were uploaded.";
     } else if (error.code === "LIMIT_UNEXPECTED_FILE") {
-      message = "Unexpected upload field. Use the images field.";
+      message = "Unexpected upload field. Check the field name expected by this endpoint.";
     } else {
-      message = "There was a problem uploading your files.";
+      message = "There was a problem uploading your file.";
     }
   }
 

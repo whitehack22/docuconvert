@@ -26,10 +26,14 @@ const navigation = [
     path: "/image-to-pdf",
     icon: Image,
   },
+  { 
+    name: "PDF to Image", 
+    path: "/pdf-to-image", 
+    icon: FileImage 
+  },
 ];
 
 const comingSoon = [
-  { name: "PDF to Image", icon: FileImage },
   { name: "Merge PDF", icon: Files },
   { name: "Split PDF", icon: Scissors },
 ];

@@ -4,7 +4,8 @@ import helmet from "helmet";
 
 import { env } from "./config/env.js";
 import healthRoutes from "./modules/health/health.routes.js";
-import converterRoutes from "./modules/converter/converter.routes.js";
+import converterRoutes from "./modules/image-to-pdf/converter.routes.js";
+import pdfToImageRoutes from "./modules/pdf-to-image/pdf-to-image.routes.js";
 import { notFoundMiddleware } from "./middleware/not-found.middleware.js";
 import { errorMiddleware } from "./middleware/error.middleware.js";
 
@@ -30,6 +31,7 @@ app.use(express.urlencoded({ extended: true }));
 // Application routes
 app.use("/api/health", healthRoutes);
 app.use("/api/converter", converterRoutes);
+app.use("/api/converter", pdfToImageRoutes);
 
 // Handle unknown routes
 app.use(notFoundMiddleware);

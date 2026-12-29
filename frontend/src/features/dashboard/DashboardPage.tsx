@@ -1,4 +1,3 @@
-
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
@@ -21,7 +20,8 @@ const tools = [
     title: "PDF to Image",
     description: "Convert PDF pages into image files.",
     icon: FileImage,
-    available: false,
+    path: "/pdf-to-image",
+    available: true,
   },
   {
     title: "Merge PDF",
@@ -36,6 +36,12 @@ const tools = [
     available: false,
   },
 ];
+
+const totalTools = tools.length;
+
+const availableTools = tools.filter((tool) => tool.available).length;
+
+const plannedTools = tools.filter((tool) => !tool.available).length;
 
 function DashboardPage() {
   return (
@@ -60,11 +66,26 @@ function DashboardPage() {
           <div className="card-body">
             <div className="flex items-center justify-between">
               <span className="text-sm text-base-content/60">
+                Total tools
+              </span>
+              <FileImage className="text-primary" size={22} />
+            </div>
+            <p className="text-3xl font-bold">{totalTools}</p>
+            <p className="text-xs text-base-content/50">
+              Sum of available and planned tools
+            </p>
+          </div>
+        </div>
+
+        <div className="card border border-base-300 bg-base-100 shadow-sm">
+          <div className="card-body">
+            <div className="flex items-center justify-between">
+              <span className="text-sm text-base-content/60">
                 Available tools
               </span>
               <FileImage className="text-primary" size={22} />
             </div>
-            <p className="text-3xl font-bold">1</p>
+            <p className="text-3xl font-bold">{availableTools}</p>
             <p className="text-xs text-base-content/50">
               Ready to use
             </p>
@@ -79,7 +100,7 @@ function DashboardPage() {
               </span>
               <Files className="text-primary" size={22} />
             </div>
-            <p className="text-3xl font-bold">3</p>
+            <p className="text-3xl font-bold">{plannedTools}</p>
             <p className="text-xs text-base-content/50">
               Coming soon
             </p>
